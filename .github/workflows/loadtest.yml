@@ -1,0 +1,14 @@
+name: loadtest
+on: workflow_dispatch
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save undici@6
+      - run: node loadtest/load.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: loadtest-results, path: loadtest-results.json }
