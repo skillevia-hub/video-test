@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="origin">
+<title>Test vidéo · اختبار الفيديو</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="t-title"></h1>
+    <div class="lang" role="group" aria-label="Langue / اللغة">
+      <button type="button" data-lang="fr">Français</button>
+      <button type="button" data-lang="ar">العربية</button>
+    </div>
+  </header>
+
+  <section id="s-form">
+    <p id="t-intro"></p>
+    <label><span id="t-city"></span><input id="city" maxlength="80" autocomplete="off" required></label>
+    <label><span id="t-network"></span>
+      <select id="network">
+        <option value="" id="o-choose" disabled selected></option>
+        <option value="djezzy">Djezzy</option>
+        <option value="mobilis">Mobilis</option>
+        <option value="ooredoo">Ooredoo</option>
+        <option value="at_adsl" id="o-adsl"></option>
+        <option value="fibre" id="o-fibre"></option>
+        <option value="other" id="o-other"></option>
+      </select>
+    </label>
+    <label><span id="t-device"></span>
+      <select id="device"><option value="phone" id="o-phone"></option><option value="pc" id="o-pc"></option></select>
+    </label>
+    <p class="note" id="t-privacy"></p>
+    <button id="start" class="primary" type="button"></button>
+    <p id="form-error" class="error" role="alert"></p>
+  </section>
+
+  <section id="s-test" hidden>
+    <h2 id="t-step"></h2>
+    <video id="v" muted playsinline></video>
+    <div class="bar"><div id="bar"></div></div>
+    <p id="t-status" aria-live="polite"></p>
+    <p class="note" id="t-keep"></p>
+  </section>
+
+  <section id="s-done" hidden>
+    <h2 id="t-thanks"></h2>
+    <p id="t-sent"></p>
+    <p class="note" id="t-close"></p>
+  </section>
+
+  <section id="s-ended" hidden><p id="t-ended"></p></section>
+</main>
+<script src="hls.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
